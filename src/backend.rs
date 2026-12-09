@@ -3619,9 +3619,20 @@ impl Backend {
             let bytes = shared.bytes().ok_or_else(|| anyhow::anyhow!("the download stopped early"))?;
             (bytes, shared.duration_ms, shared.loudness_db)
         };
-        let cover = match model::pick(&t.thumbs, 120).map(|u| sized(u, 1200)) {
-            Some(url) => async { self.http().get(url).send().await?.error_for_status()?.bytes().await }.await.ok().map(|b| b.to_vec()),
-            None => None,
+        let cover = {
+            let base = model::pick(&t.thumbs, 120).map(|u| sized(u, 1200));
+            let hi = model::pick(&t.thumbs, 120).and_then(model::scdn_max);
+            let mut got = None;
+            for url in hi.into_iter().chain(base) {
+                if let Ok(resp) = self.http().get(&url).send().await
+                    && let Ok(ok) = resp.error_for_status()
+                    && let Ok(bytes) = ok.bytes().await
+                {
+                    got = Some(bytes.to_vec());
+                    break;
+                }
+            }
+            got
         };
         let mut t = t.clone();
         // Not every list gives a song's plays (album pages often don't): keep them with the download.
