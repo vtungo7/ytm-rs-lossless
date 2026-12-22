@@ -95,6 +95,7 @@ Tùy biến hàng chờ chỉ bằng một cú bấm cho cả **Spotify** và **
 - **Tải nhạc FLAC chuẩn:** Khi tải từ nguồn lossless, lưu ra đúng file `.flac` kèm ảnh bìa, metadata và lời bài hát LRC nhúng sẵn.
 
 ### 5. Kho Extension & Bảo mật dữ liệu
+- **Kho Extension tích hợp sẵn:** Gồm **Lossless FLAC** (`audio.lossless.flac`), **Aura Eclipse · Nuvola** (`aura.eclipse.tigro`), và **NCT Flow · Lossless** (`nct.flow.lossless` — extension sử dụng **NCT Flow** / NhacCuaTui để stream và tải Lossless FLAC bằng tài khoản NCT / VIP cá nhân). Đã gỡ bỏ 2 extension cũ không hoạt động là `FLAC Bridge Multi` và `Mornye Integration`.
 - **Cài Extension từ link Git:** Hỗ trợ thêm extension qua URL **GitHub / GitLab / Codeberg**, sắp xếp thứ tự ưu tiên nguồn và mở popup xác thực WebView2 tự động.
 - **An toàn dữ liệu cá nhân:** Cookie Google & `sp_dc` Spotify được bảo vệ trong **Windows Credential Manager / System Keyring**; dữ liệu runtime nằm hoàn toàn tại máy người dùng và bị chặn tuyệt đối bởi `.gitignore`.
 
@@ -137,8 +138,8 @@ Tùy biến hàng chờ chỉ bằng một cú bấm cho cả **Spotify** và **
 
 Các bản cài đặt dựng sẵn được phát hành tại trang **[GitHub Releases](https://github.com/vtungo7/ytm-rs-lossless/releases)**:
 
-- **Bộ cài Windows (`ytm-rs-exp-setup-0.4.3-win64.exe`):** Cài cho user hiện tại không cần quyền Admin, hỗ trợ Start Menu / Desktop shortcut, gỡ cài đặt sạch qua Windows Settings (`--silent`, `--uninstall`), dữ liệu lưu tại `%APPDATA%\ytm-rs\data`.
-- **Bản Portable Windows (`ytm-rs-exp-portable-0.4.3-win64.zip`):** Giải nén ra bất kỳ đâu và chạy `ytm-rs.exe`; lưu toàn bộ cấu hình và cache ngay trong thư mục `data/` đi kèm (`portable.txt`).
+- **Bộ cài Windows (`ytm-rs-exp-setup-0.4.4-win64.exe`):** Cài cho user hiện tại không cần quyền Admin, hỗ trợ Start Menu / Desktop shortcut, gỡ cài đặt sạch qua Windows Settings (`--silent`, `--uninstall`), dữ liệu lưu tại `%APPDATA%\ytm-rs\data`.
+- **Bản Portable Windows (`ytm-rs-exp-portable-0.4.4-win64.zip`):** Giải nén ra bất kỳ đâu và chạy `ytm-rs.exe`; lưu toàn bộ cấu hình và cache ngay trong thư mục `data/` đi kèm (`portable.txt`).
 - **Linux Preview (`.deb` & Portable `.tar.gz`):** Build tự động trên GitHub Actions (`ubuntu-22.04`, `x86_64`) kèm sẵn gói extension. Yêu cầu thư viện hệ thống `libwebkit2gtk-4.1-0`, `libgtk-3-0`, `libasound2`, `libdbus-1-3` (khuyến nghị `libayatana-appindicator3-1` cho khay hệ thống).
 - **macOS Preview (`.dmg` & `.app.zip` bản Apple Silicon `arm64` / Intel `x86_64`):** Build tự động trên macOS CI kèm sẵn extension và ký ad-hoc. Lần đầu mở nếu macOS Gatekeeper cảnh báo, bấm chuột phải → **Open** hoặc chạy `xattr -cr "/Applications/ytm-rs Lossless.app"`.
 
@@ -169,4 +170,8 @@ cargo build --release
 
 - Phát hành theo giấy phép **[GNU General Public License v3.0 (`GPL-3.0-only`)](../../LICENSE)**.
 - Phát triển dựa trên dự án gốc **[grapedjuice/ytm-rs](https://github.com/grapedjuice/ytm-rs)** và cộng đồng đóng góp (`egui`, `rodio`, `Symphonia`, `rquickjs`, `wry`, `Better Lyrics`).
-- Đây là client không chính thức, không liên kết với YouTube, Google hay Spotify.
+- Đây là client không chính thức, không liên kết với YouTube, Google, Spotify hay NCT (NhacCuaTui).
+- **Lưu ý bản quyền & tài khoản cá nhân:**
+  - Dự án và các extension đi kèm (bao gồm **NCT Flow · Lossless**) chỉ phục vụ **mục đích nghe nhạc cá nhân, học tập và nghiên cứu**.
+  - Vui lòng chỉ đăng nhập bằng **tài khoản cá nhân của chính bạn** (ví dụ tài khoản NCT / NCT VIP cá nhân); tuyệt đối không chia sẻ mật khẩu, `jwtToken`, cookie hay phiên đăng nhập cho người khác.
+  - Không sao chép, đăng tải lại hoặc phân phối thương mại các tệp âm thanh có bản quyền. Người dùng tự chịu trách nhiệm tuân thủ điều khoản sử dụng của từng nền tảng và pháp luật về bản quyền.

@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag to publish (e.g. v0.4.3)'
+        description: 'Release tag to publish (e.g. v0.4.4)'
         required: false
-        default: 'v0.4.3'
+        default: 'v0.4.4'
 
 permissions:
   contents: write
@@ -187,9 +187,14 @@ jobs:
             ## ytm-rs Lossless ${{ needs.meta.outputs.tag }}
 
             ### What's New in ${{ needs.meta.outputs.tag }}
-            - **High-Resolution & Master Album Artwork (`640×640` HD & `1500×1500` Master):** Upgraded Spotify & YouTube Music artwork selection and UI sizing across Now Playing / Lyrics panels, Hero pages, playlists/mosaics, disk cache (`1 MiB` per cover), and embedded `.flac` download tags — prioritizing sharp `640×640` HD covers everywhere and loading `1500×1500` Master covers (`scdn_max`) for large views and downloads without blurry `300×300` upscales.
-            - **FLAC-First Fix for `Aura Eclipse · Nuvola` (v6.0.9) + Host Safeguard:** Fixed an interaction where `allowLossyFallback: true` combined with `colibriEco` / `splashWhale` toggles caused Aura Eclipse to skip `Qobuz` / `Tidal` FLAC searches on playback. Both `Aura Eclipse 6.0.9` and a host-side guard in `src/ext/mod.rs` now ensure FLAC sources are always tried first.
-            - **Includes all v0.4.2 features:** HQ Lossy Extension fallback (`AAC 320k` / `MP3 320k` before YouTube Music), Lossless-first strict downloads, accurate stream telemetry badges, and Linux (`x86_64` `.deb` & `.tar.gz`) + macOS (`arm64` / `x86_64` `.dmg` & `.app.zip`) packages.
+            - **Added `NCT Flow · Lossless` (`v1.2.0`) Extension:** Built-in extension using **NCT Flow** (NhacCuaTui) to stream and download **Lossless FLAC** (with optional 320 kbps fallback). Sign in with your **own personal NCT / NCT VIP account** in **Settings → Extensions → NCT Flow · Lossless**.
+            - **Removed Retired Extensions:** Removed `FLAC Bridge Multi` (`community.spotiflacbridge`) and `Stream & Download Mornye Integration` (`codeberg.kotazi_dev.lossless`) from the built-in store and pre-seeded bundles (and automatically prunes stale cached entries on startup).
+            - **Windows Installer Version Fix:** `installer_win` now reads `env!("CARGO_PKG_VERSION")` directly so Windows Apps & Features displays the exact release version.
+            - **Includes all v0.4.3 features:** HD/Master Spotify cover art (`640×640` / `1500×1500`), `Aura Eclipse · Nuvola` `v6.0.9` FLAC-first fix, HQ Lossy Extension fallback, and Linux (`x86_64` `.deb` & `.tar.gz`) + macOS (`arm64` / `x86_64` `.dmg` & `.app.zip`) packages.
+
+            ### Copyright & Personal Account Notice
+            - Extensions requiring login (such as **NCT Flow · Lossless**) must be used strictly with **your own personal account**. Do not share passwords, tokens, or copyrighted audio files.
+            - Provided for **personal listening, educational, and research purposes only**. This project is unofficial and not affiliated with YouTube, Google, Spotify, or NCT (NhacCuaTui). Users are responsible for complying with platform Terms of Service and local copyright laws.
 
             ### Platform Notes
             - **Windows (x64):** Run `ytm-rs-exp-setup-${{ needs.meta.outputs.version }}-win64.exe` or extract `ytm-rs-exp-portable-${{ needs.meta.outputs.version }}-win64.zip`.

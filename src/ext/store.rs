@@ -105,6 +105,7 @@ pub struct StoreEntry {
 
 pub const BUILTIN_STORE_REPO: &str = "https://github.com/vtungo7/ytm-rs-extensions";
 const BUILTIN_STORE_JSON: &str = include_str!("builtin_store.json");
+const RETIRED_BUILTIN_IDS: &[&str] = &["community.spotiflacbridge", "codeberg.kotazi_dev.lossless"];
 
 pub fn is_builtin_repo(url: &str) -> bool {
     let norm = |s: &str| {
@@ -152,7 +153,7 @@ pub fn ensure_builtin_catalog(repos: &mut Vec<SavedStoreRepo>, entries: &mut Vec
             existing.hidden = true;
             changed = true;
         }
-        if existing.entry_count == 0 && count > 0 {
+        if existing.entry_count != count && count > 0 {
             existing.entry_count = count;
             changed = true;
         }
@@ -170,8 +171,19 @@ pub fn ensure_builtin_catalog(repos: &mut Vec<SavedStoreRepo>, entries: &mut Vec
         changed = true;
     }
 
+    let before = entries.len();
+    entries.retain(|e| !(is_builtin_repo(&e.repo_url) && RETIRED_BUILTIN_IDS.contains(&e.id.as_str())));
+    if entries.len() != before {
+        changed = true;
+    }
+
     for item in builtin {
-        if !entries.iter().any(|e| e.id == item.id) {
+        if let Some(cur) = entries.iter_mut().find(|e| e.id == item.id && is_builtin_repo(&e.repo_url)) {
+            if cur.version != item.version || cur.description != item.description || cur.name != item.name || cur.provides != item.provides {
+                *cur = item;
+                changed = true;
+            }
+        } else if !entries.iter().any(|e| e.id == item.id) {
             entries.push(item);
             changed = true;
         }
@@ -966,13 +978,29 @@ mod tests {
         assert!(ensure_builtin_catalog(&mut repos, &mut entries));
         assert_eq!(repos.len(), 1);
         assert!(repos[0].hidden);
-        assert_eq!(entries.len(), 4);
+        assert_eq!(entries.len(), 3);
         let ids: Vec<&str> = entries.iter().map(|e| e.id.as_str()).collect();
         assert!(ids.contains(&"audio.lossless.flac"));
-        assert!(ids.contains(&"community.spotiflacbridge"));
         assert!(ids.contains(&"aura.eclipse.tigro"));
-        assert!(ids.contains(&"codeberg.kotazi_dev.lossless"));
+        assert!(ids.contains(&"nct.flow.lossless"));
+        assert!(!ids.contains(&"community.spotiflacbridge"));
+        assert!(!ids.contains(&"codeberg.kotazi_dev.lossless"));
         assert!(!ensure_builtin_catalog(&mut repos, &mut entries));
+
+        // Retired built-in entries cached from older releases are pruned on load.
+        entries.push(StoreEntry {
+            id: "codeberg.kotazi_dev.lossless".into(),
+            name: "Mornye".into(),
+            version: "2.0.7".into(),
+            author: "old".into(),
+            description: String::new(),
+            repo_kind: RepoKind::GitHub,
+            repo_url: BUILTIN_STORE_REPO.into(),
+            provides: Vec::new(),
+            download: StoreDownload::Zip { url: String::new(), sub_hint: None },
+        });
+        assert!(ensure_builtin_catalog(&mut repos, &mut entries));
+        assert!(!entries.iter().any(|e| e.id == "codeberg.kotazi_dev.lossless"));
     }
 
     #[tokio::test]
@@ -981,17 +1009,17 @@ mod tests {
         let http = reqwest::Client::new();
         let src = parse_repo_input(BUILTIN_STORE_REPO).unwrap();
         let entries = fetch_repo_catalog(&http, &src).await.expect("live fetch store catalog failed");
-        assert_eq!(entries.len(), 4);
+        assert_eq!(entries.len(), 3);
 
         let tmp = std::env::temp_dir().join(format!("ytm-store-live-{}", crate::unix_secs()));
         let _ = std::fs::remove_dir_all(&tmp);
         std::fs::create_dir_all(&tmp).unwrap();
 
-        let flac = entries.iter().find(|e| e.id == "audio.lossless.flac").unwrap();
-        let installed_id = download_and_install(&http, flac, &tmp).await.expect("live install failed");
-        assert_eq!(installed_id, "audio.lossless.flac");
-        assert!(tmp.join("audio.lossless.flac").join("manifest.json").exists());
-        assert!(tmp.join("audio.lossless.flac").join("main.js").exists());
+        let nct = entries.iter().find(|e| e.id == "nct.flow.lossless").unwrap();
+        let installed_id = download_and_install(&http, nct, &tmp).await.expect("live install failed");
+        assert_eq!(installed_id, "nct.flow.lossless");
+        assert!(tmp.join("nct.flow.lossless").join("manifest.json").exists());
+        assert!(tmp.join("nct.flow.lossless").join("main.js").exists());
 
         let _ = std::fs::remove_dir_all(&tmp);
     }

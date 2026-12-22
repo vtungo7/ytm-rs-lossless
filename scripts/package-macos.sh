@@ -71,9 +71,8 @@ if [[ -n "$EXT_DIR" && -d "$EXT_DIR" ]]; then
   cat > "$STARTER/extensions.json" <<'JSON'
 [
   {"id": "audio.lossless.flac", "enabled": true, "settings": {}},
-  {"id": "community.spotiflacbridge", "enabled": true, "settings": {}},
   {"id": "aura.eclipse.tigro", "enabled": true, "settings": {}},
-  {"id": "codeberg.kotazi_dev.lossless", "enabled": true, "settings": {}}
+  {"id": "nct.flow.lossless", "enabled": true, "settings": {}}
 ]
 JSON
 fi

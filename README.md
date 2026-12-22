@@ -98,7 +98,8 @@ Switch how **Up Next** mixes tracks on the fly for both **YouTube Music** and **
 - **True `.flac` Downloads:** Saves resolved lossless audio as verified `.flac` containers with cover art, metadata tags, and synced `.lrc` lyrics embedded (no accidental `.m4a` wrapping when lossless audio is active).
 - **Pre-Buffering & Multi-Source Lyrics Priority:** Optimized background buffering and multi-provider lyric fallback (synced karaoke, romanization, translation).
 
-### 5. Extension Repo Store & Security Hygiene
+### 5. Extension Repo Store & Built-in Lossless Extensions
+- **Built-in Store Catalog:** Includes **Lossless FLAC** (`audio.lossless.flac`), **Aura Eclipse · Nuvola** (`aura.eclipse.tigro`), and **NCT Flow · Lossless** (`nct.flow.lossless` — an extension using **NCT Flow** / NhacCuaTui to stream and download Lossless FLAC via your personal NCT / VIP account). The retired `FLAC Bridge Multi` and `Mornye Integration` extensions have been removed.
 - **Direct Git Import:** Add third-party adapters using **GitHub / GitLab / Codeberg** repository URLs, adjust source priority order, and complete optional WebView2 verifications cleanly.
 - **Local Vault Storage:** Account sessions (`SAPISID` / Spotify `sp_dc`) stay encrypted in Windows Credential Manager / OS Keyring; extension settings remain in local `storage.json` and are never included in repository commits or releases.
 
@@ -151,8 +152,8 @@ Switch how **Up Next** mixes tracks on the fly for both **YouTube Music** and **
 
 Precompiled packages are available on **[Releases](https://github.com/vtungo7/ytm-rs-lossless/releases)**:
 
-- **Windows Installer (`ytm-rs-exp-setup-0.4.3-win64.exe`):** Per-user install without admin rights, adds Start Menu & optional Desktop shortcuts, registers cleanly in Windows Apps & Features (`--silent`, `--uninstall` supported), and stores runtime data under `%APPDATA%\ytm-rs\data`.
-- **Windows Portable (`ytm-rs-exp-portable-0.4.3-win64.zip`):** Extract anywhere and run `ytm-rs.exe`; uses `portable.txt` to store settings and caches inside its own local `data/` folder.
+- **Windows Installer (`ytm-rs-exp-setup-0.4.4-win64.exe`):** Per-user install without admin rights, adds Start Menu & optional Desktop shortcuts, registers cleanly in Windows Apps & Features (`--silent`, `--uninstall` supported), and stores runtime data under `%APPDATA%\ytm-rs\data`.
+- **Windows Portable (`ytm-rs-exp-portable-0.4.4-win64.zip`):** Extract anywhere and run `ytm-rs.exe`; uses `portable.txt` to store settings and caches inside its own local `data/` folder.
 - **Linux Preview (`.deb` & Portable `.tar.gz`):** Built on Ubuntu 22.04 CI (`x86_64`) with pre-seeded lossless extensions. Requires system runtime libraries `libwebkit2gtk-4.1-0`, `libgtk-3-0`, `libasound2`, `libdbus-1-3` (and `libayatana-appindicator3-1` for tray).
 - **macOS Preview (`.dmg` & `.app.zip` for Apple Silicon `arm64` / Intel `x86_64`):** Built on macOS CI with pre-seeded extensions and ad-hoc signing (`codesign -`). On first launch, right-click → **Open** or run `xattr -cr "/Applications/ytm-rs Lossless.app"` if macOS Gatekeeper prompts.
 
@@ -199,4 +200,8 @@ Licensed under **[GNU General Public License v3.0 (`GPL-3.0-only`)](LICENSE)**, 
 
 - **Upstream Project:** [grapedjuice/ytm-rs](https://github.com/grapedjuice/ytm-rs) & all upstream contributors.
 - **Core Stack:** [egui / eframe](https://github.com/emilk/egui), [rodio](https://github.com/RustAudio/rodio), [Symphonia](https://github.com/pdeljanov/Symphonia), [rquickjs](https://github.com/DelSkayn/rquickjs), [wry](https://github.com/tauri-apps/wry), [yt-dlp/ejs](https://github.com/yt-dlp/ejs), [SongRec](https://github.com/marin-m/SongRec), and Better Lyrics themes & providers.
-- **License Disclaimer:** This software is an unofficial third-party client and is not affiliated with YouTube, Google, or Spotify.
+- **License Disclaimer:** This software is an unofficial third-party client and is not affiliated with YouTube, Google, Spotify, or NCT (NhacCuaTui).
+- **Copyright & Personal Account Notice:**
+  - This project and its built-in extensions (including **NCT Flow · Lossless**) are provided strictly for **personal listening, educational, and research purposes**.
+  - Extensions that require login must only be used with **your own personal account** (e.g. your own NCT / NCT VIP account). Never share passwords, `jwtToken`, cookies, or session credentials.
+  - Do not redistribute, re-upload, or commercially exploit copyrighted audio files. Users are solely responsible for complying with the Terms of Service of each streaming platform and applicable copyright laws.
